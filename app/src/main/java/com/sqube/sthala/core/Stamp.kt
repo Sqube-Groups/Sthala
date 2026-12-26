@@ -92,12 +92,12 @@ object Stamp {
 
     fun text(shot: Shot, s: Settings): StampText {
         val cells = mutableListOf<StampText.Cell>()
-        val lat = shot.lat
-        val lon = shot.lon
+        // A mock location is never written, and the photo says why the place is missing, whatever is switched off.
+        val lat = shot.lat.takeUnless { shot.mock }
+        val lon = shot.lon.takeUnless { shot.mock }
+        if (shot.mock) cells += StampText.Cell("Location", "Not added: mock location is on", true)
         if (lat != null && lon != null) {
             if (s.place) cells += StampText.Cell("Location", place(lat, lon, s.placeFormat), true)
-            // A test location is always named, whatever is switched off.
-            if (shot.mock) cells += StampText.Cell("Warning", "Mock location", true)
             val old = (shot.time - shot.fixTime) / 1000
             if (s.place && old > 60) cells += StampText.Cell("Location age", if (old < 7200) "${old / 60} min old" else "${old / 3600} h old")
             if (s.digipin) Coordinates.digipin(lat, lon)?.let { cells += StampText.Cell("DIGIPIN", it) }

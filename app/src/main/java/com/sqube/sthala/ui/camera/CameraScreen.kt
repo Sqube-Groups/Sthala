@@ -241,9 +241,9 @@ private fun PlaceChip(here: Here, modifier: Modifier, ask: () -> Unit) {
     val old = here.found && System.currentTimeMillis() - here.at > 60_000
     val (text, colour) = when {
         !here.allowed -> "Add location" to Gold
+        here.mock -> "Mock location on" to Warn
         !here.switchedOn && !here.found -> "Location is off" to Warn
         !here.found -> "Finding place…" to Warn
-        here.mock -> "Mock location" to Warn
         old -> "Weak signal" to Warn
         else -> "±${maxOf(1, here.accuracy!!.toInt())} m" to if (exact) Color(0xFF6EE7A8) else Warn
     }

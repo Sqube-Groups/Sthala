@@ -19,7 +19,7 @@ Checked on 26 December 2026 against Google's pages. PASS is our own reading. Onl
 | Risk | What can happen | What to do |
 |---|---|---|
 | Medium | Google may ask why precise location is needed. | Say: it is written on the photo at the wish of the user. The camera works without it. |
-| Low | People may use a stamped photo as proof. | The listing says it is not legal proof. Mock locations are named on the photo. |
+| Low | People may use a stamped photo as proof. | The listing says it is not legal proof. Mock locations are never used. |
 | Low | DIGIPIN could look like an official government app. | The listing says that Sqube is not connected with India Post. Do not use its logo. |
 | Low | There are many GPS cameras. | Stress what is different: no ads, no watermark of ours, fast, DIGIPIN, PDF reports. |
 | Low | Google now asks for verified developers and registered app IDs also for apps shared outside Google Play. It began in four countries on 30 September 2026 and becomes worldwide during 2027. | After your identity check, register the app ID and the signing key you use for APKs on GitHub, when Play Console offers it. |

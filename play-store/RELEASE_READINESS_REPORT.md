@@ -1,4 +1,4 @@
-# Sthala 1.0: release readiness
+# Sthala 1.1: release readiness
 
 26 December 2026. **The app file is ready for internal testing. It is not ready for production.**
 

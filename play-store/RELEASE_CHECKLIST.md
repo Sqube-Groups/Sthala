@@ -1,4 +1,4 @@
-# Sthala 1.0: checklist
+# Sthala 1.1: checklist
 
 ## Done
 - [x] Target API 36

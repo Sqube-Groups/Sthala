@@ -101,8 +101,8 @@ class MainActivity : ComponentActivity() {
                             startActivity(Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS))
                         } else {
                             camera.say(when {
+                                here.mock -> "A mock location app is on, so no place is added to photos. Turn it off to use your real location."
                                 !here.found -> "Looking for your place. Outdoors is fastest. You can take photos already."
-                                here.mock -> "Another app is setting a test location. The photo will say so."
                                 else -> "Your place is known to within ${here.accuracy?.toInt()} m. A clear view of the sky makes it better."
                             })
                         }

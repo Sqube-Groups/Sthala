@@ -5,7 +5,7 @@
 | Item | Value |
 |---|---|
 | Application ID | com.sqube.sthala |
-| Version | 1.0 (1) |
+| Version | 1.1 (2) |
 | Minimum / target / compile SDK | 29 / 36 / 36 |
 | Language | Kotlin 2.2, Jetpack Compose |
 | Build | Android Gradle Plugin 8.13.2, Gradle 8.14.3 |
@@ -37,6 +37,7 @@
 |---|---|---|
 | Closing the app while a photo was being saved could save it twice | Medium | The first try is removed before the photo is saved again |
 | A tap before the camera had started did nothing | Medium | The button is dim until the camera is ready, and a message explains it |
+| Photos could carry the place set by a mock location app, with a warning (1.0) | Medium | Mock locations are refused; the photo has no place and says why |
 | On a sideways tablet the picture was turned | Medium | Picture and stamp follow the screen |
 
 ## Left as it is

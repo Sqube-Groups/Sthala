@@ -8,7 +8,7 @@
 
     Photos with place, address, date and your note on them. No ads, no account.
 
-**Full description** (1694 of 4000)
+**Full description** (1701 of 4000)
 
 ```
 Take a photo, and the place, date and time are written on it. Made for site visits, field work, deliveries, surveys, farms and travel.
@@ -34,7 +34,7 @@ REPORTS
 Choose photos and make a PDF with four on each page, with place, time and note. Share it like any file.
 
 HONEST PLACE
-The app shows how exact your place is, and says on the photo when the place is old or comes from a mock location app.
+The app shows how exact your place is, and says on the photo when the place is old. A mock location is never put on a photo.
 
 PRIVATE
 No ads, no account, no tracking. The app has no internet access. Your photos stay in your gallery. Location is optional and only used while the app is open. If you turn on the address, your phone's own address service, usually Google, looks it up.

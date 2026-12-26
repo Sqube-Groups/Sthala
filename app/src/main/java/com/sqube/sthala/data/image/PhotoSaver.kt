@@ -168,7 +168,7 @@ class PhotoSaver(context: Context, private val photos: Photos, private val store
             val offset = DateTimeFormatter.ofPattern("xxx", Locale.US).format(local)
             for (tag in listOf(ExifInterface.TAG_DATETIME, ExifInterface.TAG_DATETIME_ORIGINAL, ExifInterface.TAG_DATETIME_DIGITIZED)) exif.setAttribute(tag, text)
             for (tag in listOf(ExifInterface.TAG_OFFSET_TIME, ExifInterface.TAG_OFFSET_TIME_ORIGINAL, ExifInterface.TAG_OFFSET_TIME_DIGITIZED)) exif.setAttribute(tag, offset)
-            if (shot.lat == null || shot.lon == null) return
+            if (shot.mock || shot.lat == null || shot.lon == null) return
             exif.setLatLong(shot.lat, shot.lon)
             shot.altitude?.let(exif::setAltitude)
             val fix = Instant.ofEpochMilli(shot.fixTime).atZone(ZoneId.of("UTC"))

@@ -17,7 +17,7 @@ A camera for Android 10 and newer that writes the place, date and your note on e
 - **More if you need it:** Plus Code, UTM grid, degrees and minutes, height above the sea, direction, photo numbers, and a copy without the stamp.
 - **Fast:** the next photo doesn't wait for the last one. The volume keys take photos too.
 - **PDF report:** choose photos and get four on each page, with place, time and note.
-- **Honest:** shows how exact the place is, and says on the photo when it is old or from a mock location app.
+- **Honest:** shows how exact the place is, and says on the photo when it is old. A mock location is never used: the app takes the real place from Wi-Fi and mobile masts if Android still gives it, or saves the photo without a place and says why.
 
 ## Install
 

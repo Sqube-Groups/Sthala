@@ -75,7 +75,10 @@ class CoreTest {
 
     @Test fun oldAndFalseLocationsAreNamed() {
         val none = Settings(place = false, digipin = false, accuracy = false, time = false)
-        assertEquals("Mock location", Stamp.text(shot.copy(mock = true), none).cells.single().value)
+        assertEquals("Not added: mock location is on", Stamp.text(shot.copy(mock = true), none).cells.single().value)
+        val fake = Stamp.text(shot.copy(mock = true, address = "Somewhere"), Settings(address = true, plusCode = true, altitude = true))
+        assertEquals(null, fake.address)
+        assertEquals(listOf("Location", "Date and time"), fake.cells.map { it.label })
         assertEquals("5 min old", Stamp.text(shot.copy(fixTime = time - 300_000), Settings()).cells[1].value)
     }
 

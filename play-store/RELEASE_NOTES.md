@@ -1,4 +1,4 @@
-# Sthala 1.0
+# Sthala 1.1
 
 For the first Google Play release:
 

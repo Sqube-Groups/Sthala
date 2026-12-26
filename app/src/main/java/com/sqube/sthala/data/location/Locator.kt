@@ -47,6 +47,7 @@ data class Here(
     val accuracy: Float? = null,
     val altitude: Double? = null,
     val at: Long = 0,
+    /** Another app sets a mock location. Then no place is known here. */
     val mock: Boolean = false,
     val address: String? = null,
 ) {
@@ -67,6 +68,7 @@ class Locator(private val context: Context) : LocationListener, SensorEventListe
         private set
 
     private var last: Location? = null
+    private var mockAt = 0L
     private var running = false
     private var wantsAddress = false
     private var asked: Location? = null
@@ -108,21 +110,35 @@ class Locator(private val context: Context) : LocationListener, SensorEventListe
 
     private fun age(l: Location) = (SystemClock.elapsedRealtimeNanos() - l.elapsedRealtimeNanos) / 1e9
 
-    /** The best place wins; a rough one never replaces a fresh, exact one. */
-    private fun take(l: Location) {
-        last?.let { if (age(it) < 10 && l.accuracy > it.accuracy * 1.5f) return }
+    /**
+     * The best place wins; a rough one never replaces a fresh, exact one.
+     * A mock location is never used. A mock app often replaces only the satellites, so the real place from
+     * Wi-Fi and mobile masts still counts. The mixed source doesn't then, as it may be built on the mock one.
+     */
+    private fun take(l: Location): Boolean {
+        if (if (Build.VERSION.SDK_INT >= 31) l.isMock else @Suppress("DEPRECATION") l.isFromMockProvider) {
+            mockAt = SystemClock.elapsedRealtime()
+            if (last?.let { age(it) < 30 } == true) return false // the real place is still fresh
+            last = null
+            asked = null
+            asking?.cancel()
+            state.update { Here(it.allowed, true, mock = true) }
+            return false
+        }
+        if (mockAt > 0 && SystemClock.elapsedRealtime() - mockAt < 10_000 && l.provider != LocationManager.NETWORK_PROVIDER) return false
+        last?.let { if (age(it) < 10 && l.accuracy > it.accuracy * 1.5f) return true }
         last = l
-        val mock = if (Build.VERSION.SDK_INT >= 31) l.isMock else @Suppress("DEPRECATION") l.isFromMockProvider
         state.update {
             val moved = asked?.distanceTo(l) ?: 0f
-            it.copy(lat = l.latitude, lon = l.longitude, accuracy = l.accuracy, mock = mock, switchedOn = true,
+            it.copy(lat = l.latitude, lon = l.longitude, accuracy = l.accuracy, mock = false, switchedOn = true,
                 at = System.currentTimeMillis() - (age(l) * 1000).toLong(), address = if (moved > 100) null else it.address)
         }
         findAddress()
+        return true
     }
 
     override fun onLocationChanged(location: Location) {
-        take(location)
+        if (!take(location)) return
         if (Build.VERSION.SDK_INT < 34 || !location.hasAltitude()) return
         scope.launch(Dispatchers.IO) {
             val copy = Location(location)

@@ -1,4 +1,4 @@
-# Sthala 1.0: test report
+# Sthala 1.1: test report
 
 26 December 2026. Only what was really run is marked PASS or FAIL.
 
@@ -10,7 +10,8 @@
 | First start, permissions, address, note, name and logo | PASS | Android 16 emulator, 16 KB pages |
 | Photo upright, sideways, square and 16:9; place and time stored in the file | PASS | Android 16 emulator, 16 KB pages |
 | Three stamp styles with all fields, photo number, photo without stamp | PASS | Android 16 emulator, 16 KB pages |
-| No location permission; mock location | PASS | The photo is saved without a place; a mock location is named on the photo |
+| No location permission | PASS | The photo is saved without a place |
+| Mock location | PASS | All sources faked: no place on the photo and none in the file. Fake GPS while a real place is fresh: the real one stays. Mock turned off: the real place returns. |
 | App closed during saving, five different moments | PASS | Every photo that the camera had delivered was saved once. A photo is lost only if the app is closed before the camera delivers it. |
 | Gallery, copy, share, map, delete, PDF report | PASS | Android 16 emulator, 16 KB pages |
 | 150% text | PASS | Android 16 emulator, 16 KB pages |
@@ -18,6 +19,7 @@
 | Runs on a real phone | NOT RUN | the phone was in use |
 | Flash, focus and speed on a real camera | NOT RUN | needs a real phone |
 | Android 10 to 15 | NOT RUN | only Android 16 was used |
+| Only GPS faked, real place from Wi-Fi and mobile masts | NOT RUN | The emulator has no such location. The fake place was not used. Needs a real phone. |
 
 ## Memory
 

@@ -1,0 +1,7 @@
+<resources>
+    <color name="icon_back">#FFC83D</color>
+    <style name="App" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@android:color/black</item>
+        <item name="android:colorAccent">#FFC83D</item>
+    </style>
+</resources>

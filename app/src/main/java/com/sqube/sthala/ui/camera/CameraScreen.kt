@@ -115,9 +115,8 @@ fun CameraScreen(vm: CameraViewModel, photos: Photos, askLocation: () -> Unit, o
         Row(Modifier.padding(top = 10.dp).padding(horizontal = 12.dp), Arrangement.spacedBy(8.dp)) {
             Chip(Icons.stamp, "Stamp") { sheet = "stamp" }
             Chip(Icons.pin, "Address", lit = s.address) {
-                if (!here.allowed) askLocation()
-                else if (!s.address) vm.say("Address on. Your phone's address service, usually Google, looks it up. It needs a network.")
-                vm.change { it.copy(address = !it.address) }
+                if (s.address) vm.change { it.copy(address = false) }
+                else sheet = "address"
             }
             Chip(Icons.note, s.noteText.ifEmpty { "Add note" }, lit = s.noteText.isNotEmpty()) { sheet = "note" }
         }
@@ -129,6 +128,17 @@ fun CameraScreen(vm: CameraViewModel, photos: Photos, askLocation: () -> Unit, o
         }
     }
     when (sheet) {
+        "address" -> AlertDialog(
+            onDismissRequest = { sheet = null },
+            title = { Text("Look up street addresses?") },
+            text = { Text("While the camera is open, Sthala sends coordinates to Komoot’s Photon service over HTTPS to find nearby addresses. Photos stay on your phone. Address data © OpenStreetMap contributors.") },
+            confirmButton = { TextButton(onClick = {
+                sheet = null
+                if (!here.allowed) askLocation()
+                vm.change { it.copy(address = true) }
+            }) { Text("Turn on") } },
+            dismissButton = { TextButton(onClick = { sheet = null }) { Text("Cancel") } }
+        )
         "stamp" -> StampSheet(vm, s, here) { sheet = null }
         "note" -> NoteSheet(s, vm::change) { sheet = null }
     }

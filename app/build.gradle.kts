@@ -17,8 +17,8 @@ android {
         applicationId = "com.sqube.sthala"
         minSdk = 29 // older versions can only save to the gallery with a permission for all files
         targetSdk = 36
-        versionCode = 2
-        versionName = "1.1"
+        versionCode = 3
+        versionName = "1.2"
     }
 
     signingConfigs {
@@ -72,4 +72,5 @@ dependencies {
     implementation(libs.serialization.json)
     implementation(libs.coroutines)
     testImplementation(libs.junit)
+    testImplementation("org.json:json:20240303")
 }

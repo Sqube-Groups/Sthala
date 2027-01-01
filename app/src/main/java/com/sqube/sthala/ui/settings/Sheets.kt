@@ -59,7 +59,7 @@ fun StampSheet(vm: CameraViewModel, s: Settings, here: Here, close: () -> Unit) 
                 }
             }
             Section("Show on the photo")
-            Toggle("Address", s.address, "Your phone's address service, usually Google, looks it up. Needs a network.") { on -> vm.change { it.copy(address = on) } }
+            Toggle("Address", s.address, "Send coordinates over HTTPS to Komoot’s Photon service while the camera is open. Address data © OpenStreetMap contributors.") { on -> vm.change { it.copy(address = on) } }
             Toggle("Coordinates", s.place, null) { on -> vm.change { it.copy(place = on) } }
             Toggle("DIGIPIN", s.digipin, "India Post's digital address, exact to about 4 m") { on -> vm.change { it.copy(digipin = on) } }
             Toggle("Date and time", s.time) { on -> vm.change { it.copy(time = on) } }

@@ -87,7 +87,7 @@ def verify():
     check("CN=Android Debug" not in signer and "v2 scheme (APK Signature Scheme v2): true" in signer, "APK is signed with a real key")
     print("        certificate SHA-256", re.search(r"certificate SHA-256 digest: (\w+)", signer)[1])
     check("com.android.vending.BILLING" not in badge, "no payments")
-    check("android.permission.INTERNET" not in badge, "no internet permission")
+    check("android.permission.INTERNET" in badge and 'android:usesCleartextTraffic="false"' in (APP / "src/main/AndroidManifest.xml").read_text(), "optional HTTPS address lookup with cleartext disabled")
     print("        permissions", ", ".join(sorted(p.split(".")[-1] for p in re.findall(r"uses-permission: name='([^']+)'", badge))))
     check(subprocess.run([TOOLS / "zipalign", "-c", "-P", "16", "4", apk], capture_output=True).returncode == 0, "APK is aligned for 16 KB pages")
     with zipfile.ZipFile(apk) as z:

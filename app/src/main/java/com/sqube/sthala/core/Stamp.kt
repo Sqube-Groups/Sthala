@@ -33,7 +33,8 @@ data class Settings(
     val time: Boolean = true,
     val note: Boolean = true,
     val heading: Boolean = false,
-    val address: Boolean = false,
+    // Existing Android Geocoder users must opt in to the new recipient.
+    @kotlinx.serialization.SerialName("photonAddress") val address: Boolean = false,
     val number: Boolean = false,
     val placeFormat: PlaceFormat = PlaceFormat.DECIMAL,
     val timeFormat: TimeFormat = TimeFormat.INDIA,

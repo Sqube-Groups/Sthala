@@ -37,7 +37,7 @@ HONEST PLACE
 The app shows how exact your place is, and says on the photo when the place is old. A mock location is never put on a photo.
 
 PRIVATE
-No ads, no account, no tracking. The app has no internet access. Your photos stay in your gallery. Location is optional and only used while the app is open. If you turn on the address, your phone's own address service, usually Google, looks it up.
+No ads, no account, no tracking. Your photos stay in your gallery. Location is optional and only used while the app is open. If you turn on the address, coordinates go to Komoot’s Photon service over HTTPS.
 
 GOOD TO KNOW
 • DIGIPIN is worked out in the app. Sqube is not connected with India Post or the government.

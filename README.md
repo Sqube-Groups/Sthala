@@ -1,6 +1,6 @@
 # Sthala
 
-A camera for Android 10 and newer that writes the place, date and your note on every photo. No ads, no account, no tracking, no watermark of ours, and no internet permission. *Sthala* means "place".
+A camera for Android 10 and newer that writes the place, date and your note on every photo. No ads, no account, no tracking, and no watermark of ours. *Sthala* means "place".
 
 <p>
 <img src="play-store/assets/screenshots/1-camera.png" width="24%" alt="Camera with a live stamp">
@@ -25,7 +25,7 @@ Download the APK from [Sqube apps](https://github.com/Sqube-Groups/apps), open i
 
 ## Privacy
 
-Photos stay in `Pictures/Sthala` on your phone. Location is optional and only used while the app is open. The address is off at first. If you turn it on, Android's own address service (usually Google) gets your position to look it up. DIGIPIN, Plus Code and UTM are worked out on the phone. Coordinates are also stored inside the photo file, so people you send it to can read them.
+Photos stay in `Pictures/Sthala` on your phone. Location is optional and only used while the app is open. The address is off at first. If you turn it on, coordinates go to Komoot’s Photon service over HTTPS. DIGIPIN, Plus Code and UTM are worked out on the phone. Coordinates are also stored inside the photo file, so people you send it to can read them.
 
 A stamp helps to keep order. It is not legal proof of a place or time. Sqube is not connected with India Post or the government.
 

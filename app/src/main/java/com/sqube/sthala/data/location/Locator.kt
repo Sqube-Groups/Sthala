@@ -9,8 +9,6 @@ import android.hardware.Sensor
 import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
 import android.hardware.SensorManager
-import android.location.Address
-import android.location.Geocoder
 import android.location.Location
 import android.location.LocationListener
 import android.location.LocationManager
@@ -23,8 +21,6 @@ import android.os.Looper
 import android.os.SystemClock
 import com.sqube.sthala.core.Coordinates
 import java.io.IOException
-import java.util.Locale
-import kotlin.coroutines.resume
 import kotlin.math.atan2
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -35,7 +31,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 
 /** Where the phone is. A fix is never older than it says. */
@@ -102,6 +97,7 @@ class Locator(private val context: Context) : LocationListener, SensorEventListe
 
     fun stop() {
         running = false
+        asking?.cancel()
         sensors?.unregisterListener(this)
         heading = null
         manager?.removeUpdates(this)
@@ -166,7 +162,7 @@ class Locator(private val context: Context) : LocationListener, SensorEventListe
 
     // ---- address
 
-    /** The address comes from the phone's own address service, usually Google. It is only asked when the user wants it. */
+    /** Photon lookup is opt-in. It is only asked when the user wants it. */
     fun address(on: Boolean) {
         wantsAddress = on
         if (!on) {
@@ -180,34 +176,23 @@ class Locator(private val context: Context) : LocationListener, SensorEventListe
 
     private fun findAddress() {
         val l = last ?: return
-        if (!wantsAddress || asking?.isActive == true || !Geocoder.isPresent()) return
+        if (!running || !wantsAddress || asking?.isActive == true) return
         asked?.let { if (state.value.address != null && it.distanceTo(l) < 25) return }
+        state.update { it.copy(address = null) }
         asking = scope.launch {
-            val found = lookUp(l)
-            asked = l
-            if (found != null && wantsAddress) state.update { it.copy(address = found) }
-            else kotlinx.coroutines.delay(5000) // no network: try again a little later
-        }
-    }
-
-    private suspend fun lookUp(l: Location): String? = withContext(Dispatchers.IO) {
-        val coder = Geocoder(context, Locale.ENGLISH)
-        val found: Address? = if (Build.VERSION.SDK_INT >= 33) {
-            suspendCancellableCoroutine { next ->
-                coder.getFromLocation(l.latitude, l.longitude, 1, object : Geocoder.GeocodeListener {
-                    override fun onGeocode(list: MutableList<Address>) = next.resume(list.firstOrNull())
-                    override fun onError(message: String?) = next.resume(null)
-                })
+            val found = withContext(Dispatchers.IO) {
+                try {
+                    Photon.reverse(l.latitude, l.longitude)
+                } catch (e: IOException) {
+                    null
+                }
             }
-        } else {
-            try {
-                @Suppress("DEPRECATION") coder.getFromLocation(l.latitude, l.longitude, 1)?.firstOrNull()
-            } catch (e: IOException) {
-                null
+            if (running && wantsAddress && (last?.distanceTo(l) ?: Float.MAX_VALUE) < 25) {
+                asked = l
+                state.update { it.copy(address = found) }
             }
+            kotlinx.coroutines.delay(if (found == null) 30000L else 5000L)
         }
-        // Without the Plus Code that Google puts in front when a place has no street.
-        found?.getAddressLine(0)?.replace(Regex("^[23456789CFGHJMPQRVWX]{4,8}\\+[23456789CFGHJMPQRVWX]{2,3},? *"), "")?.trim()?.ifEmpty { null }
     }
 
     // ---- direction

@@ -29,7 +29,7 @@
 
 | Service | For | What it receives |
 |---|---|---|
-| Android's address service, usually Google | street address, only after the user turns it on | the position. The app itself has no internet permission. |
+| Photon via HTTPS | street address, only after the user turns it on | the position. OpenStreetMap data via Komoot. |
 
 ## Problems found and fixed
 

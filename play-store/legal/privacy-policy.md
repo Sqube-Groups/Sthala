@@ -1,10 +1,10 @@
 # Sthala: privacy policy
 
-Updated 26 December 2026
+Updated 1 January 2027
 
 ## In short
 
-Sthala is a camera that writes the place and time on your photos. It needs no account and has no ads or tracking. The app itself has no internet access. We do not collect any information.
+Sthala is a camera that writes the place and time on your photos. It needs no account and has no ads or tracking. Internet access is used only for optional address lookup. Photos and notes stay on your device unless you share them.
 
 ## Your photos
 
@@ -18,7 +18,7 @@ The camera works without your location. If you allow it, the app uses your locat
 
 ## Address
 
-The address is off until you turn it on. When it is on, the app gives your position to Android's own address service, usually run by Google, which finds the street address over the internet. Google's privacy policy applies: https://policies.google.com/privacy
+Address lookup is off by default. If you turn it on, Sthala sends your coordinates over HTTPS to Komoot’s Photon service while the camera is open. The service sees your IP address and may keep logs. Address data © OpenStreetMap contributors. Turning this option off stops further lookups.
 
 Turn the address off and your position is not given to this service. DIGIPIN, Plus Code and coordinates are worked out on your phone.
 
@@ -28,7 +28,7 @@ Your settings, notes, name, logo and the details of your photos are stored only 
 
 ## Permissions
 
-Camera: to take photos. Location: optional, for the stamp. The app never asks for the internet, contacts, microphone or all your photos.
+Camera: to take photos. Location: optional, for the stamp. Internet access is for optional address lookup. The app never asks for contacts, microphone or all your photos.
 
 ## Children
 
